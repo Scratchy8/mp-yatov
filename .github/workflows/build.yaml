@@ -66,6 +66,29 @@ jobs:
           for f in sources/*.sfd; do
             sfd2ufo "$f" "${f%.sfd}.ufo"
           done
+          python3 -c '
+          import glob
+          for fea_path in glob.glob("sources/*.ufo/features.fea"):
+              with open(fea_path, "r", encoding="utf-8") as f:
+                  lines = f.readlines()
+              seen = set()
+              cleaned = []
+              block = None
+              for line in lines:
+                  s = line.strip()
+                  if s.startswith(("lookup ", "feature ")):
+                      block = s
+                      seen.clear()
+                  if s.startswith("sub ") and " by " in s:
+                      key = (block, s.split(" by ")[0])
+                      if key in seen:
+                          continue
+                      seen.add(key)
+                  cleaned.append(line)
+              with open(fea_path, "w", encoding="utf-8") as f:
+                  f.writelines(cleaned)
+          '
+
       - name: Build font
         run: make build
       - name: Check with fontspector
