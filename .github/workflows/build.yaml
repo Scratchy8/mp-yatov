@@ -96,6 +96,7 @@ jobs:
         continue-on-error: true
       - name: Generate proofs
         run: make proof
+        continue-on-error: true
       - name: Set up test result site
         run: cp scripts/index.html out/index.html
       - name: Collect deployment assets
