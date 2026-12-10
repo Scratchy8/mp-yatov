@@ -32,7 +32,7 @@ If you want to build fonts manually on your own computer:
 - `make test` will run [Fontspector](https://fonttools.github.io/fontspector/)'s quality assurance tests.
 - `make proof` will generate HTML proof files.
 
-The proof files and QA tests are also available automatically via GitHub Actions — look at `https://yourname.github.io/your-font-repository-name`.
+The proof files and QA tests are also available automatically via GitHub Actions — look at `https://scratchy8.github.io/mp-yatov`.
 
 ## Changelog
 
