@@ -1,10 +1,3 @@
-- name: Convert SFD files to UFO
-  run: |
-    pip install sfdLib
-    for f in sources/*.sfd; do
-      sfd2ufo "$f" "${f%.sfd}.ufo"
-    done
-
 name: Build font and specimen
 
 on:
@@ -67,6 +60,12 @@ jobs:
       #       bumpfontversion sources/$src --new-version $TAG_NAME;
       #     done
 
+      - name: Convert SFD files to UFO
+        run: |
+          pip install sfdLib
+          for f in sources/*.sfd; do
+            sfd2ufo "$f" "${f%.sfd}.ufo"
+          done
       - name: Build font
         run: make build
       - name: Check with fontspector
